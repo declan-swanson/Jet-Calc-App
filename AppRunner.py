@@ -23,15 +23,20 @@ with column_01:
     with column_12:
         st.subheader("Inlet Specs")
         cfg.inlet_area_1 = st.number_input("Inlet Area ($m^2$)", 0.001, 5.0, cfg.inlet_area_1)
-        cfg.inlet_area_2 = st.number_input("Fan Face Inlet Area ($m^2$)", 0.001, 5.0, cfg.inlet_area_2)
-        cfg.inlet_airspeed_2 = st.number_input("Fan Face Airspeed (Mach)", 0.001, 0.999, cfg.inlet_airspeed_2)
+        cfg.inlet_area_2 = st.number_input("Fan Face Inlet Area ($m^2$)", 0.001, 5.0,
+                                           cfg.inlet_area_2)
+        cfg.inlet_airspeed_2 = st.number_input("Fan Face Airspeed (Mach)", 0.001, 0.999,
+                                               cfg.inlet_airspeed_2)
 
     with column_13:
         st.subheader("Internal Specs")
-        cfg.fan_pressure_ratio = st.number_input("Fan Pressure Ratio", 0.001, 5.0, cfg.fan_pressure_ratio)
-        cfg.compressor_pressure_ratio = st.number_input("Compressor Pressure Ratio", 0.001, value=cfg.compressor_pressure_ratio)
+        cfg.fan_pressure_ratio = st.number_input("Fan Pressure Ratio", 0.001, 5.0,
+                                                 cfg.fan_pressure_ratio)
+        cfg.compressor_pressure_ratio = st.number_input("Compressor Pressure Ratio", 0.001,
+                                                        value=cfg.compressor_pressure_ratio)
         cfg.bypass_ratio = st.number_input("Bypass Ratio", 0.001, value=cfg.bypass_ratio)
-        cfg.max_total_temperature_4 = st.number_input("Maximum Turbine Inlet Temperature (K)", 0.001, value=cfg.max_total_temperature_4)
+        cfg.max_total_temperature_4 = st.number_input("Maximum Turbine Inlet Temperature (K)",
+                                                      0.001, value=cfg.max_total_temperature_4)
 
     with st.expander("Advanced Parameters"):
         column_21, column_22, column_23 = st.columns(3, border=False)
@@ -39,25 +44,41 @@ with column_01:
     with column_21:
         cfg.gamma = st.number_input("Adiabatic Heat Index (Cold)", 0.001, value=cfg.gamma)
         cfg.hot_gamma = st.number_input("Adiabatic Heat Index (Hot)", 0.001, value=cfg.hot_gamma)
-        cfg.min_nozzle_area_ratio, cfg.max_nozzle_area_ratio = st.slider("Nozzle Area Ratio Domain", 0.1, 3.0, value=(
+        cfg.min_nozzle_area_ratio, cfg.max_nozzle_area_ratio = st.slider("Nozzle Area Ratio Domain",
+                                                                         0.1, 3.0, value=(
         cfg.min_nozzle_area_ratio, cfg.max_nozzle_area_ratio), step=0.1)
         cfg.bleed_air_ratio = st.slider("Bleed Air Ratio", 0.001, 1.0, cfg.bleed_air_ratio)
     ##efficiencies
     with column_22:
         st.subheader("Efficiency Values")
-        cfg.polytropic_compressor_efficiency = st.slider("Polytropic Compressor Efficiency", 0.001, 1.0, cfg.polytropic_compressor_efficiency)
-        cfg.polytropic_fan_efficiency = st.slider("Polytropic Fan Efficiency", 0.001, 1.0, cfg.polytropic_fan_efficiency)
-        cfg.polytropic_turbine_efficiency = st.slider("Polytropic Turbine Efficiency", 0.001, 1.0, cfg.polytropic_turbine_efficiency)
+        cfg.polytropic_compressor_efficiency = st.slider("Polytropic Compressor Efficiency", 0.001,
+                                                         1.0, cfg.polytropic_compressor_efficiency)
+        cfg.polytropic_fan_efficiency = st.slider("Polytropic Fan Efficiency", 0.001, 1.0,
+                                                  cfg.polytropic_fan_efficiency)
+        cfg.polytropic_turbine_efficiency = st.slider("Polytropic Turbine Efficiency", 0.001,
+                                                      1.0, cfg.polytropic_turbine_efficiency)
     with column_23:
         st.subheader("Chemical Constants")
-        cfg.lower_heating_value = st.number_input("Lower Heating Value of Fuel (J/kg)", 0.001, value=cfg.lower_heating_value)
-        cfg.specific_heat_air_PLACEHOLDER = st.number_input("Specific Heat of Air at Constant Pressure (J/(kg*K))", 0.001, value=cfg.specific_heat_air_PLACEHOLDER)
-        cfg.specific_heat_fuel_PLACEHOLDER = st.number_input("Specific Heat of Fuel at Constant Pressure (J/(kg*K))", 0.001, value=cfg.specific_heat_fuel_PLACEHOLDER)
-        cfg.specific_heat_exhaust_1_PLACEHOLDER = st.number_input("Specific Heat of Exhaust Gas 1 at Constant Pressure (J/(kg*K))", 0.001, value=cfg.specific_heat_exhaust_1_PLACEHOLDER)
-        cfg.specific_heat_exhaust_2_PLACEHOLDER = st.number_input("Specific Heat of Exhaust Gas 2 at Constant Pressure (J/(kg*K))", 0.001, value=cfg.specific_heat_exhaust_2_PLACEHOLDER)
-        cfg.specific_gas_constant_air = st.number_input("Specific Gas Constant of Air (J/(kg*K))", 0.001, value=cfg.specific_gas_constant_air)
-        cfg.specific_gas_constant_exhaust = st.number_input("Specific Gas Constant of Exhaust Gas (J/(kg*K))", 0.001, value=cfg.specific_gas_constant_exhaust)
-        cfg.specific_gas_constant_core = st.number_input("Specific Gas Constant of Core Exhaust Gas (J/(kg*K))", 0.001, value=cfg.specific_gas_constant_core)
+        cfg.lower_heating_value = st.number_input("Lower Heating Value of Fuel (J/kg)", 0.001,
+                                                  value=cfg.lower_heating_value)
+        cfg.specific_heat_air_PLACEHOLDER = st.number_input(
+            "Specific Heat of Air at Constant Pressure (J/(kg*K))", 0.001,
+            value=cfg.specific_heat_air_PLACEHOLDER)
+        cfg.specific_heat_fuel_PLACEHOLDER = st.number_input(
+            "Specific Heat of Fuel at Constant Pressure (J/(kg*K))", 0.001,
+            value=cfg.specific_heat_fuel_PLACEHOLDER)
+        cfg.specific_heat_exhaust_1_PLACEHOLDER = st.number_input(
+            "Specific Heat of Exhaust Gas 1 at Constant Pressure (J/(kg*K))", 0.001,
+            value=cfg.specific_heat_exhaust_1_PLACEHOLDER)
+        cfg.specific_heat_exhaust_2_PLACEHOLDER = st.number_input(
+            "Specific Heat of Exhaust Gas 2 at Constant Pressure (J/(kg*K))", 0.001,
+            value=cfg.specific_heat_exhaust_2_PLACEHOLDER)
+        cfg.specific_gas_constant_air = st.number_input("Specific Gas Constant of Air (J/(kg*K))",
+                                                        0.001, value=cfg.specific_gas_constant_air)
+        cfg.specific_gas_constant_exhaust = st.number_input("Specific Gas Constant of Exhaust Gas (J/(kg*K))",
+                                                            0.001, value=cfg.specific_gas_constant_exhaust)
+        cfg.specific_gas_constant_core = st.number_input("Specific Gas Constant of Core Exhaust Gas (J/(kg*K))",
+                                                         0.001, value=cfg.specific_gas_constant_core)
 
 
 #output
@@ -65,9 +86,9 @@ with column_01:
 #dim_output = run_dim(cfg)
 
 input_options = {
+    "Airspeed (Mach)": ("airspeed", 0.0, 2.0),
     "Throttle (%)": ("throttle", 0.1, 1.0),
     #"Altitude": ("altitude", ),
-    "Airspeed (Mach)": ("airspeed", 0.0, 2.0),
     "Compressor Pressure Ratio": ("compressor_pressure_ratio", 5.0, 40.0),
     "Fan Pressure Ratio": ("fan_pressure_ratio", 1.0, 5.0),
     "Inlet Area (㎡)": ("inlet_area_1", 0.01, 10.0),
@@ -86,12 +107,14 @@ with column_02:
             minimum, maximum))
     with column_32:
         graph_output = st.selectbox("Graph y-Axis 1", ["Thrust", "Thrust-Specific Fuel Consumption",
-            "Exhaust Velocity", "Nozzle Pressure Ratio", "Air Mass Flow", "Fuel Mass Flow", "Exit Mach", "Nozzle Area Ratio",
+            "Exhaust Velocity", "Nozzle Pressure Ratio", "Air Mass Flow", "Fuel Mass Flow", "Exit Mach",
+                                                       "Nozzle Area Ratio",
             "Nozzle Choke Area", "Nozzle Exit Area"], key=1, index=0)
 
         graph_output_2 = st.selectbox("Graph y-Axis 2", ["Thrust", "Thrust-Specific Fuel Consumption",
             "Exhaust Velocity", "Nozzle Pressure Ratio", "Air Mass Flow",
-            "Fuel Mass Flow", "Exit Mach", "Nozzle Area Ratio", "Nozzle Choke Area", "Nozzle Exit Area"], key=2, index=1)
+            "Fuel Mass Flow", "Exit Mach", "Nozzle Area Ratio", "Nozzle Choke Area", "Nozzle Exit Area"],
+                                      key=2, index=1)
     graph_resolution = st.slider("Graph Resolution", 1, max_value=100, value=25, step=1)
     test_input_points = numpy.linspace(input_min, input_max, graph_resolution)
 
