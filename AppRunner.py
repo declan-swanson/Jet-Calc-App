@@ -27,11 +27,12 @@ with column_01:
                                            cfg.inlet_area_2)
         cfg.inlet_airspeed_2 = st.number_input("Fan Face Airspeed (Mach)", 0.001, 0.999,
                                                cfg.inlet_airspeed_2)
+        cfg.fan_pressure_ratio = st.number_input("Fan Pressure Ratio", 0.001, 5.0,
+                                                 cfg.fan_pressure_ratio)
 
     with column_13:
         st.subheader("Internal Specs")
-        cfg.fan_pressure_ratio = st.number_input("Fan Pressure Ratio", 0.001, 5.0,
-                                                 cfg.fan_pressure_ratio)
+
         cfg.compressor_pressure_ratio = st.number_input("Compressor Pressure Ratio", 0.001,
                                                         value=cfg.compressor_pressure_ratio)
         cfg.bypass_ratio = st.number_input("Bypass Ratio", 0.001, value=cfg.bypass_ratio)
