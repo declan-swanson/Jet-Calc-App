@@ -2,4 +2,3 @@ streamlit
 scipy
 pandas
 numpy
-math
