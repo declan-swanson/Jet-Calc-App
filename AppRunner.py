@@ -91,7 +91,7 @@ input_options = {
     #"Altitude": ("altitude", ),
     "Compressor Pressure Ratio": ("compressor_pressure_ratio", 5.0, 40.0),
     "Fan Pressure Ratio": ("fan_pressure_ratio", 1.0, 5.0),
-    "Inlet Area (㎡)": ("inlet_area_1", 0.01, 10.0),
+    # "Inlet Area (㎡)": ("inlet_area_1", 0.01, 10.0),
     "Fan Face Inlet Area(㎡)": ("inlet_area_2", 0.01, 10.0),
     "Bypass Ratio": ("bypass_ratio", 0.01, 15.0),
     "Turbine Inlet Temperature (K)": ("max_total_temperature_4", 1200.0, 2100.0)
