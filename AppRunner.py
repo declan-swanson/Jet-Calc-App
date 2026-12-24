@@ -16,7 +16,7 @@ with column_01:
     column_11, column_12, column_13 = st.columns(3, border=False)
     with column_11:
         st.subheader("Flight Parameters")
-        cfg.altitude = st.radio("Altitude", [1, 2, 3, 4], horizontal=True)
+        cfg.altitude = st.radio("Altitude Regime", [1, 2, 3, 4], horizontal=True)
         cfg.airspeed = st.slider("Airspeed (Mach)", 0.0, 2.0, cfg.airspeed, 0.05)
         cfg.throttle = st.slider("Throttle (%)", 0.0, 1.0, cfg.throttle, 0.05)
 
