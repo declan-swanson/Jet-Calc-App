@@ -22,7 +22,7 @@ with column_01:
 
     with column_12:
         st.subheader("Inlet Specs")
-        cfg.inlet_area_1 = st.number_input("Inlet Area ($m^2$)", 0.001, 10.0, cfg.inlet_area_1)
+        # cfg.inlet_area_1 = st.number_input("Inlet Area ($m^2$)", 0.001, 10.0, cfg.inlet_area_1)
         cfg.inlet_area_2 = st.number_input("Fan Face Inlet Area ($m^2$)", 0.001, 10.0,
                                            cfg.inlet_area_2)
         cfg.inlet_airspeed_2 = st.number_input("Fan Face Airspeed (Mach)", 0.001, 0.999,
