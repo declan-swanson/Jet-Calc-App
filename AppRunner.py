@@ -65,7 +65,7 @@ with column_01:
 #dim_output = run_dim(cfg)
 
 input_options = {
-    "Throttle (%)": ("throttle", 0.01, 1.0),
+    "Throttle (%)": ("throttle", 0.1, 1.0),
     #"Altitude": ("altitude", ),
     "Airspeed (Mach)": ("airspeed", 0.0, 2.0),
     "Compressor Pressure Ratio": ("compressor_pressure_ratio", 5.0, 40.0),
